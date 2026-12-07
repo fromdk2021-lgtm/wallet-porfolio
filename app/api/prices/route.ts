@@ -15,7 +15,6 @@ async function getCachedPrices(ids: string, vsCurrencies: string) {
     headers['x-cg-demo-api-key'] = apiKey;
   }
 
-  // Безопасная сборка URL через стандартный класс URL (без шаблонных строк)
   const targetUrl = new URL('https://api.coingecko.com/api/v3/simple/price');
   targetUrl.searchParams.set('ids', ids);
   targetUrl.searchParams.set('vs_currencies', vsCurrencies);
