@@ -1,6 +1,6 @@
 # Wallet Portfolio
 
-Веб-приложение, которое подключается к кошельку и показывает адрес, баланс и токены пользователя. Учебный проект на Next.js, TypeScript, wagmi, viem и RainbowKit. Продолжение моих проектов [Wallet Dashboard (чистый TypeScript)] и [Wallet Dashboard (React)]: [ссылки на репозитории].
+Веб-приложение, которое подключается к кошельку и показывает адрес, баланс и токены пользователя. Учебный проект на Next.js, TypeScript, wagmi, viem и RainbowKit. Продолжение моих проектов Wallet Dashboard (чистый TypeScript) - (https://github.com/fromdk2021-lgtm/wallet-dashboard.git) и Wallet Dashboard (React) - (https://github.com/fromdk2021-lgtm/wallet-dashboard-react.git)
 
 **Демо:** https://wallet-porfolio.vercel.app/
 
@@ -21,11 +21,11 @@
 
 Конфиг сетей и кошельков вынесен в `lib/wagmi.ts`, а провайдеры (`WagmiProvider`, `QueryClientProvider`, `RainbowKitProvider`) собраны в клиентском компоненте `providers.tsx`, который оборачивает приложение в `layout.tsx`. Данные из блокчейна читаются хуками wagmi: баланс нативной монеты через `useBalance`, токены через `useReadContracts` (вызовы `balanceOf`, `decimals`, `symbol`). Суммы приходят как `bigint` и форматируются через `formatUnits` из viem, поэтому точность не теряется.
 
-⚠️ Цены запрашиваются не из браузера, а через серверный маршрут `/api/prices`: ключ CoinGecko остаётся на сервере, а ответ кешируется, чтобы не упираться в лимиты.
+⚠️ Цены запрашиваются не из браузера, а через серверный маршрут `/api/prices`: ключ CoinGecko остаётся на сервере, а ответ кешируется, чтобы не упираться в лимиты
 
 ## Стек
 
-Next.js (App Router), TypeScript, wagmi, viem, RainbowKit, TanStack Query, ⚠️ Tailwind CSS, ⚠️ recharts, ⚠️ CoinGecko API
+Next.js (App Router), TypeScript, wagmi, viem, RainbowKit, TanStack Query, Tailwind CSS, CoinGecko API
 
 ## Как запустить локально
 
