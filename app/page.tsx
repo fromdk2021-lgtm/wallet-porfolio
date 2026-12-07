@@ -1,3 +1,9 @@
+import { ConnectButton } from "@rainbow-me/rainbowkit";
+
 export default function Home() {
-  return <main>Portfolio tracker</main>;
+  return (
+    <main className="p-8">
+      <ConnectButton />
+    </main>
+  );
 }
