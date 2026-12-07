@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wallet Portfolio
 
-## Getting Started
+Веб-приложение, которое подключается к кошельку и показывает адрес, баланс и токены пользователя. Учебный проект на Next.js, TypeScript, wagmi, viem и RainbowKit. Продолжение моих проектов [Wallet Dashboard (чистый TypeScript)] и [Wallet Dashboard (React)]: [ссылки на репозитории].
 
-First, run the development server:
+**Демо:** https://wallet-porfolio.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+![Скриншот](img/project.png)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Что умеет
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Подключает кошелёк через RainbowKit: MetaMask, другие браузерные кошельки и подключение по QR-коду (WalletConnect)
+- Показывает адрес, название сети и баланс нативной монеты
+- ⚠️ Показывает балансы токенов ERC-20 (символ и сумма с учётом `decimals`)
+- ⚠️ Работает с несколькими сетями, переключение идёт через кошелёк
+- ⚠️ Получает цены через собственный API route (`/api/prices`) и считает общую стоимость в долларах
+- ⚠️ Строит график распределения портфеля
+- ⚠️ Показывает состояния: нет кошелька, загрузка, ошибка запроса, пустой портфель
+- ⚠️ Адаптивный интерфейс и тёмная тема (Tailwind CSS)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Как это устроено
 
-## Learn More
+Конфиг сетей и кошельков вынесен в `lib/wagmi.ts`, а провайдеры (`WagmiProvider`, `QueryClientProvider`, `RainbowKitProvider`) собраны в клиентском компоненте `providers.tsx`, который оборачивает приложение в `layout.tsx`. Данные из блокчейна читаются хуками wagmi: баланс нативной монеты через `useBalance`, токены через `useReadContracts` (вызовы `balanceOf`, `decimals`, `symbol`). Суммы приходят как `bigint` и форматируются через `formatUnits` из viem, поэтому точность не теряется.
 
-To learn more about Next.js, take a look at the following resources:
+⚠️ Цены запрашиваются не из браузера, а через серверный маршрут `/api/prices`: ключ CoinGecko остаётся на сервере, а ответ кешируется, чтобы не упираться в лимиты.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Стек
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Next.js (App Router), TypeScript, wagmi, viem, RainbowKit, TanStack Query, ⚠️ Tailwind CSS, ⚠️ recharts, ⚠️ CoinGecko API
 
-## Deploy on Vercel
+## Как запустить локально
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Нужны Node.js 18+ и кошелёк (например, MetaMask).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+    git clone https://github.com/fromdk2021-lgtm/wallet-porfolio.git
+    cd wallet-portfolio
+    npm install
+
+Создайте файл `.env.local` в корне проекта:
+
+    NEXT_PUBLIC_REOWN_PROJECT_ID=ваш_project_id
+    ⚠️ COINGECKO_API_KEY=ваш_ключ   (если используете)
+
+`projectId` можно получить бесплатно в панели Reown (dashboard.reown.com). Затем:
+
+    npm run dev
+
+Откройте http://localhost:3000.
+
+##
